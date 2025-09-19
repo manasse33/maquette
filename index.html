@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NormaTech Global - Système de Normalisation Entreprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-gold: #f59e0b;
+            --dark-gray: #1f2937;
+            --light-gray: #f8fafc;
+            --border-gray: #e5e7eb;
+            --success-green: #059669;
+            --warning-orange: #d97706;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--primary-blue);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-gold), #f97316);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-gray);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            gap: 32px;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .stat-card {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-gray);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Content Cards */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-gray);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-gray);
+            background: linear-gradient(135deg, #fafbfc, #f1f5f9);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .card-body {
+            padding: 32px;
+        }
+
+        /* Request Cards */
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .request-item {
+            background: white;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .request-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary-blue);
+        }
+
+        .request-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary-blue);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .request-id {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--light-gray);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .priority-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .priority-high { background: #fef2f2; color: #dc2626; }
+        .priority-medium { background: #fffbeb; color: var(--warning-orange); }
+        .priority-low { background: #f0fdf4; color: var(--success-green); }
+
+        .request-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .request-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .request-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 12px 0;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-value {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .status-pending { background: #fef3c7; color: #d97706; }
+        .status-progress { background: #dbeafe; color: #2563eb; }
+        .status-review { background: #e0e7ff; color: #7c3aed; }
+        .status-completed { background: #d1fae5; color: var(--success-green); }
+
+        .launch-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .launch-button:hover {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .launch-button:active {
+            transform: translateY(0);
+        }
+
+        /* Process Section */
+        .process-section {
+            display: none;
+        }
+
+        .process-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid var(--border-gray);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: var(--light-gray);
+            border-color: var(--secondary-blue);
+            color: var(--secondary-blue);
+        }
+
+        .process-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .progress-bar {
+            background: var(--border-gray);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--success-green), var(--secondary-blue));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Steps Grid */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .step-item {
+            background: white;
+            border: 2px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-item.active {
+            border-color: var(--secondary-blue);
+            background: linear-gradient(135deg, #f0f7ff, #e0f2fe);
+        }
+
+        .step-item.completed {
+            border-color: var(--success-green);
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .step-item.completed .step-number {
+            background: linear-gradient(135deg, var(--success-green), #22c55e);
+        }
+
+        .step-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .step-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .step-item:not(.completed) .step-status {
+            color: var(--text-secondary);
+        }
+
+        .step-item.completed .step-status {
+            color: var(--success-green);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+        }
+
+        .modal-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-xl);
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-container {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-gray);
+            background: linear-gradient(135deg, #fafbfc, #f1f5f9);
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--light-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--border-gray);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 32px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: #dc2626;
+            margin-left: 4px;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            padding: 12px 16px;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--secondary-blue);
+        }
+
+        .checkbox-item label {
+            font-size: 14px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .date-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-footer {
+            padding: 24px 32px;
+            border-top: 1px solid var(--border-gray);
+            background: var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-gray);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            border-color: var(--text-secondary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: white;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-xl);
+            z-index: 3000;
+            min-width: 300px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .notification.success .notification-icon {
+            background: var(--success-green);
+        }
+
+        .notification-text {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .requests-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                padding: 12px 16px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .main-container {
+                padding: 20px 16px;
+            }
+            
+            .dashboard-header {
+                padding: 24px 20px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+            
+            .modal-container {
+                width: 95%;
+            }
+            
+            .modal-header, .modal-body, .modal-footer {
+                padding: 20px;
+            }
+            
+            .date-range {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading States */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <div class="logo-icon">NT</div>
+                <div class="logo-text">NormaTech Global</div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-item active">Dashboard</a>
+                <a href="#" class="nav-item">Projets</a>
+                <a href="#" class="nav-item">Comités</a>
+                <a href="#" class="nav-item">Normes</a>
+                <a href="#" class="nav-item">Rapports</a>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 600;">Jean Dupont</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">Chef de Projet</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="page-title">Centre de Normalisation Entreprise</h1>
+                    <p class="page-subtitle">Gestion centralisée des processus de normalisation et certification internationale</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">Projets Actifs</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Normes Publiées</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">89%</div>
+                            <div class="stat-label">Taux de Réussite</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Pays Couverts</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Requests Section -->
+            <div id="requestsSection" class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Demandes de Normalisation en Cours</h2>
+                    <p class="card-description">Gérez et suivez les projets de normalisation de votre organisation</p>
+                </div>
+                <div class="card-body">
+                    <div class="requests-grid">
+                        <!-- Request 1 -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <div class="request-id">NOR-2024-001</div>
+                                <div class="priority-badge priority-high">Priorité Haute</div>
+                            </div>
+                            <h3 class="request-title">Systèmes de Sécurité IoT Industriel</h3>
+                            <p class="request-description">Élaboration d'une norme internationale pour les protocoles de sécurité des systèmes IoT dans l'environnement industriel 4.0, incluant la cybersécurité et l'interopérabilité.</p>
+                            
+                            <div class="request-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Secteur</div>
+                                    <div class="meta-value">Industrie 4.0</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Échéance</div>
+                                    <div class="meta-value">Q2 2025</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Statut</div>
+                                    <div class="status-badge status-progress">En Cours</div>
+                                </div>
+                            </div>
+                            
+                            <button class="launch-button" onclick="launchProcess('Systèmes de Sécurité IoT Industriel', 'NOR-2024-001')">
+                                Gérer le Processus
+                            </button>
+                        </div>
+
+                        <!-- Request 2 -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <div class="request-id">NOR-2024-002</div>
+                                <div class="priority-badge priority-medium">Priorité Moyenne</div>
+                            </div>
+                            <h3 class="request-title">Matériaux Composites Durables</h3>
+                            <p class="request-description">Normalisation des critères de performance et de durabilité pour les matériaux composites biosourcés dans l'industrie aéronautique et automobile.</p>
+                            
+                            <div class="request-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Secteur</div>
+                                    <div class="meta-value">Matériaux</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Échéance</div>
+                                    <div class="meta-value">Q3 2025</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Statut</div>
+                                    <div class="status-badge status-review">Révision</div>
+                                </div>
+                            </div>
+                            
+                            <button class="launch-button" onclick="launchProcess('Matériaux Composites Durables', 'NOR-2024-002')">
+                                Gérer le Processus
+                            </button>
+                        </div>
+
+                        <!-- Request 3 -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <div class="request-id">NOR-2024-003</div>
+                                <div class="priority-badge priority-high">Priorité Haute</div>
+                            </div>
+                            <h3 class="request-title">Intelligence Artificielle Éthique</h3>
+                            <p class="request-description">Définition des standards éthiques et de gouvernance pour l'implémentation de l'IA dans les systèmes critiques, incluant la transparence algorithmique.</p>
+                            
+                            <div class="request-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Secteur</div>
+                                    <div class="meta-value">IA & Digital</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Échéance</div>
+                                    <div class="meta-value">Q1 2025</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Statut</div>
+                                    <div class="status-badge status-pending">Planification</div>
+                                </div>
+                            </div>
+                            
+                            <button class="launch-button" onclick="launchProcess('Intelligence Artificielle Éthique', 'NOR-2024-003')">
+                                Gérer le Processus
+                            </button>
+                        </div>
+
+                        <!-- Request 4 -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <div class="request-id">NOR-2024-004</div>
+                                <div class="priority-badge priority-medium">Priorité Moyenne</div>
+                            </div>
+                            <h3 class="request-title">Blockchain pour la Supply Chain</h3>
+                            <p class="request-description">Standards pour l'implémentation de la technologie blockchain dans la traçabilité et la transparence des chaînes d'approvisionnement mondiales.</p>
+                            
+                            <div class="request-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Secteur</div>
+                                    <div class="meta-value">Logistique</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Échéance</div>
+                                    <div class="meta-value">Q4 2025</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Statut</div>
+                                    <div class="status-badge status-completed">Finalisé</div>
+                                </div>
+                            </div>
+                            
+                            <button class="launch-button" onclick="launchProcess('Blockchain pour la Supply Chain', 'NOR-2024-004')">
+                                Gérer le Processus
+                            </button>
+                        </div>
+
+                        <!-- Request 5 -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <div class="request-id">NOR-2024-005</div>
+                                <div class="priority-badge priority-low">Priorité Basse</div>
+                            </div>
+                            <h3 class="request-title">Énergies Renouvelables Marines</h3>
+                            <p class="request-description">Normalisation des technologies d'exploitation des énergies marines (éolien offshore, hydroliennes) et de leurs impacts environnementaux.</p>
+                            
+                            <div class="request-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Secteur</div>
+                                    <div class="meta-value">Énergie</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Échéance</div>
+                                    <div class="meta-value">Q1 2026</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Statut</div>
+                                    <div class="status-badge status-pending">En Attente</div>
+                                </div>
+                            </div>
+                            
+                            <button class="launch-button" onclick="launchProcess('Énergies Renouvelables Marines', 'NOR-2024-005')">
+                                Gérer le Processus
+                            </button>
+                        </div>
+
+                        <!-- Request 6 -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <div class="request-id">NOR-2024-006</div>
+                                <div class="priority-badge priority-high">Priorité Haute</div>
+                            </div>
+                            <h3 class="request-title">Cybersécurité des Véhicules Connectés</h3>
+                            <p class="request-description">Élaboration des standards de sécurité informatique pour les véhicules autonomes et connectés, incluant la protection des données personnelles.</p>
+                            
+                            <div class="request-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Secteur</div>
+                                    <div class="meta-value">Automobile</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Échéance</div>
+                                    <div class="meta-value">Q2 2025</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Statut</div>
+                                    <div class="status-badge status-progress">En Cours</div>
+                                </div>
+                            </div>
+                            
+                            <button class="launch-button" onclick="launchProcess('Cybersécurité des Véhicules Connectés', 'NOR-2024-006')">
+                                Gérer le Processus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process Section -->
+            <div id="processSection" class="content-card process-section">
+                <div class="card-header">
+                    <div class="process-header">
+                        <button class="back-button" onclick="backToRequests()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            Retour au Dashboard
+                        </button>
+                    </div>
+                    <h2 class="card-title" id="processTitle">Processus de Normalisation</h2>
+                    <p class="card-description" id="processDescription">Suivi détaillé des étapes de développement de la norme</p>
+                </div>
+                <div class="card-body">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    
+                    <div class="steps-container" id="stepsContainer">
+                        <div class="step-item" onclick="openStepModal(1, 'Constitution du Comité Technique')">
+                            <div class="step-header">
+                                <div class="step-number">1</div>
+                                <div class="step-title">Constitution du Comité Technique</div>
+                            </div>
+                            <div class="step-description">Formation du comité d'experts et définition du mandat technique</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(2, 'Étude de Faisabilité Technique')">
+                            <div class="step-header">
+                                <div class="step-number">2</div>
+                                <div class="step-title">Étude de Faisabilité Technique</div>
+                            </div>
+                            <div class="step-description">Analyse de viabilité technique et économique du projet</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(3, 'Analyse des Besoins Marché')">
+                            <div class="step-header">
+                                <div class="step-number">3</div>
+                                <div class="step-title">Analyse des Besoins Marché</div>
+                            </div>
+                            <div class="step-description">Identification des exigences du marché et des parties prenantes</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(4, 'Développement du Projet de Norme')">
+                            <div class="step-header">
+                                <div class="step-number">4</div>
+                                <div class="step-title">Développement du Projet de Norme</div>
+                            </div>
+                            <div class="step-description">Rédaction technique du document normatif préliminaire</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(5, 'Consultation Publique Internationale')">
+                            <div class="step-header">
+                                <div class="step-number">5</div>
+                                <div class="step-title">Consultation Publique Internationale</div>
+                            </div>
+                            <div class="step-description">Recueil des commentaires des experts internationaux</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(6, 'Révision et Intégration')">
+                            <div class="step-header">
+                                <div class="step-number">6</div>
+                                <div class="step-title">Révision et Intégration</div>
+                            </div>
+                            <div class="step-description">Traitement des commentaires et finalisation technique</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(7, 'Vote et Validation Officielle')">
+                            <div class="step-header">
+                                <div class="step-number">7</div>
+                                <div class="step-title">Vote et Validation Officielle</div>
+                            </div>
+                            <div class="step-description">Processus de vote formel par les organismes nationaux</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+
+                        <div class="step-item" onclick="openStepModal(8, 'Publication et Diffusion')">
+                            <div class="step-header">
+                                <div class="step-number">8</div>
+                                <div class="step-title">Publication et Diffusion</div>
+                            </div>
+                            <div class="step-description">Publication officielle et mise sur le marché international</div>
+                            <div class="step-status">
+                                <span>●</span> En attente
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="modalTitle">Titre de l'Étape</h3>
+                    <p class="modal-subtitle" id="modalSubtitle">Configuration et documentation</p>
+                </div>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body" id="modalBody">
+                <!-- Form content will be inserted here -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+                <button class="btn btn-primary" id="saveButton" onclick="saveStepData()">
+                    Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = null;
+        let currentProject = '';
+        let completedSteps = new Set();
+
+        // Launch process
+        function launchProcess(projectName, projectId) {
+            currentProject = projectName;
+            document.getElementById('requestsSection').style.display = 'none';
+            document.getElementById('processSection').style.display = 'block';
+            document.getElementById('processTitle').textContent = `${projectName}`;
+            document.getElementById('processDescription').textContent = `Référence: ${projectId} - Suivi en temps réel des étapes`;
+            
+            // Animate the steps
+            const steps = document.querySelectorAll('.step-item');
+            steps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    step.classList.add('animate-in');
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        // Back to requests
+        function backToRequests() {
+            document.getElementById('processSection').style.display = 'none';
+            document.getElementById('requestsSection').style.display = 'block';
+            
+            // Reset steps
+            document.querySelectorAll('.step-item').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            updateProgressBar();
+        }
+
+        // Open step modal
+        function openStepModal(stepNumber, stepTitle) {
+            currentStep = stepNumber;
+            
+            // Mark step as active
+            document.querySelectorAll('.step-item').forEach(step => step.classList.remove('active'));
+            document.querySelectorAll('.step-item')[stepNumber - 1].classList.add('active');
+            
+            document.getElementById('modalTitle').textContent = `Étape ${stepNumber}: ${stepTitle}`;
+            document.getElementById('modalSubtitle').textContent = generateStepSubtitle(stepNumber);
+            
+            const formContent = generateFormContent(stepNumber);
+            document.getElementById('modalBody').innerHTML = formContent;
+            
+            // Show modal with animation
+            const modal = document.getElementById('modalOverlay');
+            modal.style.display = 'block';
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+
+        // Generate form content based on step
+        function generateFormContent(stepNumber) {
+            const forms = {
+                1: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Nom du Comité Technique</label>
+                            <input type="text" class="form-input" placeholder="Ex: CT/SC 123 - Cybersécurité IoT" value="CT-IOT-SEC-2024">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Président du Comité</label>
+                            <input type="text" class="form-input" placeholder="Nom et prénom du président" value="Dr. Marie Dubois">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Secrétaire Technique</label>
+                            <input type="text" class="form-input" placeholder="Nom du secrétaire technique" value="Jean-Pierre Martin">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Organisation Porteuse</label>
+                            <select class="form-select">
+                                <option>AFNOR (France)</option>
+                                <option>DIN (Allemagne)</option>
+                                <option>BSI (Royaume-Uni)</option>
+                                <option>ANSI (États-Unis)</option>
+                                <option>JSA (Japon)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Mandat du Comité</label>
+                            <textarea class="form-textarea" placeholder="Définir le mandat et les responsabilités du comité">Développer des normes internationales pour la sécurité des systèmes IoT industriels, incluant les protocoles de communication sécurisés, l'authentification des dispositifs, et les méthodes de détection d'intrusion.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date de Constitution</label>
+                            <input type="date" class="form-input" value="2024-01-15">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Durée du Mandat (mois)</label>
+                            <input type="number" class="form-input" value="36" min="12" max="60">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Experts Membres</label>
+                            <textarea class="form-textarea" placeholder="Liste des experts et leurs organisations d'origine">1. Prof. Andreas Weber - Université Technique de Munich (DE)
+2. Dr. Sarah Johnson - NIST (US)
+3. Ing. Marco Rossi - IEC (IT)
+4. Dr. Chen Wei - China Electronics Standardization Institute (CN)</textarea>
+                        </div>
+                    </div>
+                `,
+                2: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Objectifs de l'Étude</label>
+                            <textarea class="form-textarea" placeholder="Définir les objectifs principaux de l'étude de faisabilité">Évaluer la faisabilité technique et économique de développer une norme internationale pour la sécurité IoT industrielle, analyser l'état de l'art technologique et identifier les lacunes normatives existantes.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Budget Alloué</label>
+                            <input type="number" class="form-input" placeholder="Budget en euros" value="450000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Source de Financement</label>
+                            <select class="form-select">
+                                <option>Budget interne organisation</option>
+                                <option>Financement européen</option>
+                                <option>Partenariat industrie</option>
+                                <option>Financement mixte</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Durée de l'Étude (mois)</label>
+                            <input type="number" class="form-input" value="6" min="3" max="12">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ressources Humaines</label>
+                            <textarea class="form-textarea" placeholder="Personnel nécessaire pour l'étude">- 2 ingénieurs seniors cybersécurité
+- 1 expert IoT industriel
+- 1 analyste économique
+- 1 coordinateur projet
+- Consultants externes spécialisés</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Technologies Étudiées</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Protocoles de communication sécurisés</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Authentification multi-facteurs</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Chiffrement end-to-end</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Intelligence artificielle pour détection</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Blockchain pour traçabilité</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Risques Identifiés</label>
+                            <textarea class="form-textarea" placeholder="Principaux risques et mesures d'atténuation">1. Évolution rapide des technologies IoT - Mitigation: Approche modulaire de la norme
+2. Résistance de certains acteurs industriels - Mitigation: Consultation élargie dès le début
+3. Complexité technique élevée - Mitigation: Phases de développement itératives</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Livrables Attendus</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Rapport d'état de l'art technologique</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Analyse comparative des solutions existantes</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Recommandations techniques</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Plan de développement de la norme</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                3: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Secteurs d'Application</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Industrie manufacturière</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Énergie et utilities</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Transport et logistique</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Santé et dispositifs médicaux</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Smart cities</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Parties Prenantes Clés</label>
+                            <textarea class="form-textarea" placeholder="Liste des organisations et acteurs concernés">1. Fabricants d'équipements IoT industriels (Siemens, Schneider Electric, ABB)
+2. Intégrateurs systèmes (Accenture, IBM, Capgemini)
+3. Opérateurs industriels (Total, BASF, Airbus)
+4. Organismes de cybersécurité (ANSSI, ENISA, NIST)
+5. Associations sectorielles (GIMÉLEC, ZVEI, ORGALIM)</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Besoins Exprimés</label>
+                            <textarea class="form-textarea" placeholder="Description détaillée des besoins identifiés">- Standardisation des protocoles de sécurité IoT
+- Interopérabilité entre systèmes de différents fournisseurs  
+- Méthodes d'évaluation de la conformité sécuritaire
+- Guidelines pour l'implémentation sécurisée
+- Certification des dispositifs IoT industriels</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Études de Marché</label>
+                            <input type="file" class="form-input" accept=".pdf,.doc,.docx">
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Joindre les rapports d'études de marché existants</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Impact Économique Estimé</label>
+                            <select class="form-select">
+                                <option>Très élevé (>1 milliard €)</option>
+                                <option>Élevé (100M-1Md €)</option>
+                                <option>Moyen (10-100M €)</option>
+                                <option>Faible (<10M €)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Portée Géographique</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Union Européenne</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Amérique du Nord</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Asie-Pacifique</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Amérique Latine</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Afrique</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Urgence du Besoin</label>
+                            <select class="form-select">
+                                <option>Critique (< 6 mois)</option>
+                                <option>Élevée (6-12 mois)</option>
+                                <option>Modérée (1-2 ans)</option>
+                                <option>Faible (> 2 ans)</option>
+                            </select>
+                        </div>
+                    </div>
+                `,
+                // Continue with other steps...
+                4: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Titre Officiel de la Norme</label>
+                            <input type="text" class="form-input" placeholder="Titre complet de la norme" value="Cybersecurity framework for Industrial IoT systems - Security protocols and implementation guidelines">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Numéro de Référence Provisoire</label>
+                            <input type="text" class="form-input" placeholder="Ex: prEN ISO/IEC 27400" value="prEN ISO/IEC 27435">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Équipe de Rédaction</label>
+                            <textarea class="form-textarea" placeholder="Rédacteur principal et équipe">Rédacteur principal: Dr. Marie Dubois (AFNOR)
+Co-rédacteurs:
+- Prof. Andreas Weber (TUM, Allemagne) 
+- Dr. Sarah Johnson (NIST, États-Unis)
+- Ing. Marco Rossi (CEI, Italie)</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Structure du Document</label>
+                            <textarea class="form-textarea" placeholder="Plan détaillé de la norme" style="min-height: 120px;">1. Domaine d'application et références normatives
+2. Termes et définitions
+3. Exigences générales de sécurité IoT
+4. Protocoles de communication sécurisés
+5. Authentification et contrôle d'accès
+6. Chiffrement et intégrité des données
+7. Gestion des vulnérabilités
+8. Tests et évaluation de conformité
+9. Annexes techniques</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Normes de Référence</label>
+                            <textarea class="form-textarea" placeholder="Standards et normes utilisés comme référence">- ISO/IEC 27001:2022 - Information security management
+- IEC 62443 series - Industrial communication networks security
+- NIST Cybersecurity Framework v1.1
+- ISO/IEC 30141:2018 - IoT Reference Architecture
+- RFC 7252 - Constrained Application Protocol (CoAP)</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Date Limite de Rédaction</label>
+                            <input type="date" class="form-input" value="2024-08-15">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Niveau de Maturité Technologique</label>
+                            <select class="form-select">
+                                <option>TRL 9 - Technologie éprouvée</option>
+                                <option>TRL 8 - Système qualifié</option>
+                                <option>TRL 7 - Prototype opérationnel</option>
+                                <option>TRL 6 - Technologie démontrée</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Documents Techniques Annexes</label>
+                            <input type="file" class="form-input" multiple accept=".pdf,.doc,.docx">
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Joindre les spécifications techniques, diagrammes, etc.</p>
+                        </div>
+                    </div>
+                `,
+                5: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Période de Consultation</label>
+                            <div class="date-range">
+                                <input type="date" class="form-input" value="2024-09-01">
+                                <input type="date" class="form-input" value="2024-11-30">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Organismes Consultés</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Organismes nationaux de normalisation (ISO members)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Comités techniques sectoriels</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Associations industrielles</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Instituts de recherche</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Organismes de certification</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Organismes gouvernementaux</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Méthodes de Consultation</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Plateforme en ligne sécurisée</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Webinaires de présentation</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Ateliers régionaux</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Consultation par correspondance</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Langues de Consultation</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Anglais (langue principale)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Français</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Allemand</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Chinois</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Japonais</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Types de Commentaires Attendus</label>
+                            <textarea class="form-textarea" placeholder="Spécifier les types de retours souhaités">- Commentaires techniques sur les exigences de sécurité
+- Suggestions d'amélioration des protocoles
+- Retours d'expérience d'implémentation
+- Identification des lacunes ou contradictions
+- Propositions d'exemples pratiques
+- Évaluation de la faisabilité économique</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Responsable de la Consultation</label>
+                            <input type="text" class="form-input" value="Dr. Marie Dubois - Secrétariat TC 123/SC 8">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Objectif de Participation</label>
+                            <input type="number" class="form-input" placeholder="Nombre minimum d'organismes participants" value="25">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Critères d'Évaluation</label>
+                            <textarea class="form-textarea" placeholder="Méthodes d'analyse des commentaires reçus">1. Classification par catégorie (technique, éditoriale, fondamentale)
+2. Évaluation de l'impact sur la norme
+3. Analyse de faisabilité des modifications proposées
+4. Consensus entre les parties prenantes
+5. Conformité aux objectifs initiaux</textarea>
+                        </div>
+                    </div>
+                `,
+                6: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Nombre de Commentaires Reçus</label>
+                            <input type="number" class="form-input" value="347">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Répartition par Type</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <label class="form-label">Techniques</label>
+                                    <input type="number" class="form-input" value="198">
+                                </div>
+                                <div>
+                                    <label class="form-label">Éditoriaux</label>
+                                    <input type="number" class="form-input" value="89">
+                                </div>
+                                <div>
+                                    <label class="form-label">Fondamentaux</label>
+                                    <input type="number" class="form-input" value="60">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Principales Modifications Apportées</label>
+                            <textarea class="form-textarea" style="min-height: 140px;" placeholder="Résumé des changements majeurs suite aux commentaires">1. Ajout d'un chapitre sur l'authentification quantique (suite aux commentaires de 8 organismes)
+2. Révision des exigences de chiffrement pour inclure les protocoles post-quantiques
+3. Clarification des responsabilités entre fabricants et intégrateurs
+4. Ajout d'exemples d'implémentation pour les PME
+5. Mise à jour des références normatives (ISO/IEC 27001:2022)
+6. Création d'une annexe sur les tests de pénétration</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Commentaires Non Retenus</label>
+                            <textarea class="form-textarea" placeholder="Justification des commentaires rejetés">- Proposition d'inclusion de protocoles propriétaires (non compatible avec l'interopérabilité)
+- Demande de réduction des exigences de sécurité (contraire aux objectifs)
+- Suggestions trop spécifiques à certains secteurs (couvertes par normes sectorielles)
+- Propositions non matures techniquement</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Équipe de Révision</label>
+                            <textarea class="form-textarea" placeholder="Membres de l'équipe de révision">Coordinateur: Dr. Marie Dubois (AFNOR)
+Experts techniques:
+- Prof. Andreas Weber (cybersécurité industrielle)
+- Dr. Sarah Johnson (cryptographie)
+- Ing. Marco Rossi (systèmes IoT)
+Éditeur: Jean-Pierre Martin
+Réviseur linguistique: Dr. Emma Thompson</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Version du Document</label>
+                            <input type="text" class="form-input" value="v2.3 - Post-consultation publique">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Date de Finalisation</label>
+                            <input type="date" class="form-input" value="2025-01-15">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Validation Technique</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Révision par les experts du comité technique</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Validation par le secrétariat</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Relecture linguistique complète</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Test d'implémentation pilote</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Document Final</label>
+                            <input type="file" class="form-input" accept=".pdf,.doc,.docx">
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Joindre la version finale révisée</p>
+                        </div>
+                    </div>
+                `,
+                7: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Type de Procédure de Vote</label>
+                            <select class="form-select">
+                                <option>Vote simultané (ISO/IEC)</option>
+                                <option>Vote séquentiel</option>
+                                <option>Vote accéléré (fast-track)</option>
+                                <option>Procédure d'urgence</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Période de Vote</label>
+                            <div class="date-range">
+                                <input type="date" class="form-input" value="2025-02-01">
+                                <input type="date" class="form-input" value="2025-04-01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Organismes Votants</label>
+                            <textarea class="form-textarea" placeholder="Liste des organismes nationaux habilités à voter">Membres P (Participating):
+- AFNOR (France)
+- DIN (Allemagne) 
+- BSI (Royaume-Uni)
+- ANSI (États-Unis)
+- JISC (Japon)
+- SAC (Chine)
+- ABNT (Brésil)
+- BIS (Inde)
+- CSA (Canada)
+- Standards Australia
+
+Membres O (Observing): 15 organismes</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Quorum Requis</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <label class="form-label">Participation (%)</label>
+                                    <input type="number" class="form-input" value="75" min="50" max="100">
+                                </div>
+                                <div>
+                                    <label class="form-label">Approbation (%)</label>
+                                    <input type="number" class="form-input" value="66" min="50" max="100">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Critères de Vote</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Approbation technique du contenu</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Conformité aux directives ISO/IEC</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Cohérence avec les normes existantes</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Impact économique acceptable</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Options de Vote</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Approbation sans commentaire</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Approbation avec commentaires éditoriaux</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Approbation avec commentaires techniques</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Désapprobation avec commentaires</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Abstention</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Modalités de Vote</label>
+                            <textarea class="form-textarea" placeholder="Instructions détaillées pour le processus de vote">Vote électronique via la plateforme ISO/IEC sécurisée
+- Accès individuel pour chaque organisme national
+- Possibilité de modification du vote jusqu'à la date limite
+- Notification automatique des échéances
+- Rapport de vote généré automatiquement
+- Traçabilité complète des votes</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Responsable du Scrutin</label>
+                            <input type="text" class="form-input" value="Secrétariat Central ISO - Département Normalisation Technique">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Actions en Cas de Non-Approbation</label>
+                            <select class="form-select">
+                                <option>Révision et nouveau vote</option>
+                                <option>Retour en comité technique</option>
+                                <option>Abandon du projet</option>
+                                <option>Publication comme rapport technique</option>
+                            </select>
+                        </div>
+                    </div>
+                `,
+                8: `
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Numéro Final de la Norme</label>
+                            <input type="text" class="form-input" value="ISO/IEC 27435:2025" placeholder="Ex: ISO/IEC 27435:2025">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Date de Publication</label>
+                            <input type="date" class="form-input" value="2025-06-15">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Titre Final Officialisé</label>
+                            <input type="text" class="form-input" value="Information security, cybersecurity and privacy protection — Guidelines for cybersecurity of IoT systems in industrial environments" style="font-size: 13px;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Canaux de Distribution</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Catalogue ISO officiel</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Plateformes des organismes nationaux</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Distributeurs commerciaux agréés</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Bibliothèques techniques</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Accès libre (open access)</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Formats Disponibles</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>PDF électronique (version standard)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Version papier reliée</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>XML structuré</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Version HTML navigable</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Application mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Prix de Vente Public</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <label class="form-label">Version électronique</label>
+                                    <input type="number" class="form-input" value="198" placeholder="Prix en CHF">
+                                </div>
+                                <div>
+                                    <label class="form-label">Version papier</label>
+                                    <input type="number" class="form-input" value="248" placeholder="Prix en CHF">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Date d'Entrée en Vigueur</label>
+                            <input type="date" class="form-input" value="2025-09-15">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Période de Transition</label>
+                            <input type="number" class="form-input" value="24" placeholder="Durée en mois">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Traductions Prévues</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <label>Français (version officielle)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Allemand</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Chinois</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Japonais</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox">
+                                    <label>Espagnol</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Plan de Communication</label>
+                            <textarea class="form-textarea" style="min-height: 120px;" placeholder="Stratégie de communication et promotion">1. Communiqué de presse international (ISO/IEC)
+2. Webinaires de présentation pour les parties prenantes
+3. Articles dans les revues spécialisées cybersécurité
+4. Présentations dans les conférences sectorielles
+5. Formation des organismes de certification
+6. Sessions d'information pour les intégrateurs systèmes</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Maintenance et Révision</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <label class="form-label">Révision programmée</label>
+                                    <select class="form-select">
+                                        <option>5 ans (standard)</option>
+                                        <option>3 ans (évolution rapide)</option>
+                                        <option>7 ans (technologie stable)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label">Comité de maintenance</label>
+                                    <input type="text" class="form-input" value="ISO/IEC JTC 1/SC 27/WG 4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            };
+            
+            return forms[stepNumber] || '<p>Formulaire en cours de développement...</p>';
+        }
+
+        // Generate step subtitle
+        function generateStepSubtitle(stepNumber) {
+            const subtitles = {
+                1: "Composition et organisation du comité d'experts",
+                2: "Analyse technique et économique préalable", 
+                3: "Identification des besoins du marché international",
+                4: "Rédaction technique du document normatif",
+                5: "Consultation des organismes internationaux",
+                6: "Intégration des commentaires et finalisation",
+                7: "Processus de vote des organismes nationaux",
+                8: "Publication et mise sur le marché international"
+            };
+            return subtitles[stepNumber] || "Configuration de l'étape";
+        }
+
+        // Close modal
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        // Save step data
+        function saveStepData() {
+            const saveButton = document.getElementById('saveButton');
+            const originalText = saveButton.textContent;
+            
+            // Show loading state
+            saveButton.innerHTML = '<span class="spinner"></span> Enregistrement...';
+            saveButton.disabled = true;
+            saveButton.classList.add('loading');
+            
+            // Simulate save process
+            setTimeout(() => {
+                // Mark step as completed
+                completedSteps.add(currentStep);
+                const stepElement = document.querySelectorAll('.step-item')[currentStep - 1];
+                stepElement.classList.add('completed');
+                stepElement.classList.remove('active');
+                
+                // Update step status
+                const statusElement = stepElement.querySelector('.step-status');
+                statusElement.innerHTML = '<span>✓</span> Complété';
+                statusElement.style.color = 'var(--success-green)';
+                
+                // Update step number to checkmark
+                const numberElement = stepElement.querySelector('.step-number');
+                numberElement.innerHTML = '✓';
+                
+                // Update progress bar
+                updateProgressBar();
+                
+                // Show success state
+                saveButton.innerHTML = '✓ Enregistré';
+                saveButton.style.background = 'var(--success-green)';
+                
+                // Show notification
+                showNotification('Étape ' + currentStep + ' complétée avec succès', 'success');
+                
+                setTimeout(() => {
+                    closeModal();
+                    
+                    // Reset button
+                    setTimeout(() => {
+                        saveButton.innerHTML = originalText;
+                        saveButton.disabled = false;
+                        saveButton.classList.remove('loading');
+                        saveButton.style.background = '';
+                    }, 500);
+                }, 1500);
+                
+            }, 2500);
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const totalSteps = 8;
+            const completed = completedSteps.size;
+            const progress = (completed / totalSteps) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <div class="notification-icon">${type === 'success' ? '✓' : 'i'}</div>
+                    <div class="notification-text">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 10);
+            
+            // Hide and remove after 4 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate request cards on load
+            const requestCards = document.querySelectorAll('.request-item');
+            requestCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
